@@ -9,3 +9,4 @@
   }
   // GITHUB_TOKEN is a Secret set in the Cloudflare dashboard. Never put it in this file.
 }
+ 
