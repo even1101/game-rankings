@@ -100,6 +100,36 @@ details summary{cursor:pointer;font-weight:700;color:var(--salmon);padding:6px 0
 .online button,.online a.gh{border:0;border-radius:999px;padding:8px 16px;min-height:40px;background:rgba(255,255,255,.12);color:var(--paper);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
 #olb{margin:10px 0 0;padding-left:1.8em}#olb li{padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}#olb a{color:var(--wood2)}#olb .sc{color:var(--salmon);font-weight:900}#olb .god{color:var(--green)}
 #olbMsg{opacity:.8;font-size:14px;margin:8px 0 0}
+.chooseHd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cnav{display:none;gap:8px}
+.cnav button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:var(--paper);font-size:24px;line-height:1}
+.infoD{background:rgba(255,255,255,.07);border-radius:18px;padding:12px 18px}
+.infoD summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:36px}
+.infoD summary::-webkit-details-marker{display:none}
+.infoD summary::after{content:'+';font-size:24px;font-weight:900;color:var(--salmon)}
+.infoD[open] summary::after{content:'−'}
+.infoD h3{margin:0}
+.infoD ul,.infoD table{margin-top:8px}
+.startbar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px -18px -48px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:rgba(14,18,34,.94);border-top:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.startbar .sum{display:flex;align-items:center;gap:10px;min-width:0}
+.startbar img{width:56px;height:42px;border-radius:10px;background:var(--wood);object-fit:cover;flex:none}
+.startbar b{display:block;font-size:17px;line-height:1.2}
+.startbar small{display:block;font-size:13px;opacity:.8}
+.startbar #startBtn{margin:0;flex:none;padding:14px 34px;font-size:20px;box-shadow:0 5px 0 #c4481a}
+@media(max-width:700px){
+ .panel{padding:18px 14px 48px}
+ .tag{font-size:15px}
+ h2{margin:22px 0 10px}
+ .cnav{display:flex}
+ .langs button{padding:7px 11px;min-height:40px;font-size:14px}
+ h1{font-size:40px}
+ #cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -14px;padding:6px 14px 12px;scrollbar-width:none}
+ #cards::-webkit-scrollbar{display:none}
+ .card{flex:0 0 min(80vw,300px);scroll-snap-align:center}
+ .card img{aspect-ratio:16/10}
+ .startbar{margin:24px -14px -48px;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+ .startbar #startBtn{padding:12px 22px;font-size:18px}
+}
 #load{text-align:center;margin-top:14px;opacity:.8;font-size:14px}
 </style>
 <div id="menu" class="ov">
@@ -116,15 +146,15 @@ details summary{cursor:pointer;font-weight:700;color:var(--salmon);padding:6px 0
    <div class="fld"><span data-i="diffLabel">難度</span><div id="diffs" class="seg" role="group"></div><small id="diffDesc"></small><div id="scoreBox"></div>
     <details id="tune"><summary data-i="tune">調整數值</summary><div id="sliders"></div></details></div>
   </div>
-  <h2 data-i="choose">選擇你的壽司</h2>
+  <div class="chooseHd"><h2 data-i="choose">選擇你的壽司</h2><div class="cnav"><button id="cPrev" aria-label="Previous">‹</button><button id="cNext" aria-label="Next">›</button></div></div>
   <div id="cards"></div>
-  <button id="startBtn" data-i="start">開始逃跑</button>
   <div id="load">Loading 3D…</div>
-  <section class="online"><div class="hd"><h3 data-i="onlineTitle">線上排行榜</h3><div><button id="olbRefresh" data-i="refresh">重新整理</button><a class="gh" id="ghLink" target="_blank" rel="noopener" data-i="viewIssues">在 GitHub 查看</a></div></div><p id="olbMsg"></p><ol id="olb"></ol></section>
+  <section class="online"><div class="hd"><h3 data-i="onlineTitle">線上排行榜</h3><button id="olbOpen" class="olbtn" data-i="lbView">查看排行榜</button></div></section>
   <div class="info">
-   <section><h3 data-i="howTitle">遊戲說明</h3><ul id="how"></ul></section>
-   <section><h3 data-i="ctlTitle">操作</h3><table id="ctl"></table></section>
+   <details class="infoD"><summary><h3 data-i="howTitle">遊戲說明</h3></summary><ul id="how"></ul></details>
+   <details class="infoD"><summary><h3 data-i="ctlTitle">操作</h3></summary><table id="ctl"></table></details>
   </div>
+  <div class="startbar"><div class="sum"><img id="sumImg" alt=""><span><b id="sumName"></b><small id="sumDiff"></small></span></div><button id="startBtn" data-i="start">開始逃跑</button></div>
  </div>
 </div>
 
@@ -212,9 +242,49 @@ body.touch.playing #touch{display:block}
 #lbBox{text-align:left;background:rgba(42,26,16,.07);border-radius:14px;padding:10px 14px;margin:0 0 16px}
 #lbBox h3{margin:0 0 6px;font-size:16px}#lb{margin:0;padding-left:1.4em;font-size:15px}#lb li{padding:2px 0}#lb li.me{color:#c4481a;font-weight:900}#lb span{float:right}
 </style>
-<div id="end" class="ov hide"><div class="box"><h2 id="endT"></h2><p id="endWho"></p><p id="endD"></p><p id="endScore"></p><div id="upBox"><a id="upload" class="upl" target="_blank" rel="noopener"></a><p id="upHint"></p></div><div id="lbBox"><h3 id="lbT"></h3><ol id="lb"></ol></div><div class="row"><button class="pri" id="retry"></button><button id="toMenu"></button></div></div></div>
+<div id="end" class="ov hide"><div class="box"><h2 id="endT"></h2><p id="endWho"></p><p id="endD"></p><p id="endScore"></p><div id="upBox"><a id="upload" class="upl" target="_blank" rel="noopener"></a><p id="upHint"></p></div><div id="lbBox"><h3 id="lbT"></h3><ol id="lb"></ol></div><div class="row"><button class="pri" id="retry"></button><button id="endLb"></button><button id="toMenu"></button></div></div></div>
+<style>
+.box.wide{max-width:560px;margin-top:8vh}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 12px}
+.tabs button{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:900;font-size:15px;background:rgba(42,26,16,.1);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--salmon);color:#fff}
+.tabs button[data-t=boss][aria-selected=true]{background:var(--red)}
+.tabs button[data-t=god][aria-selected=true]{background:var(--green);color:var(--ink)}
+.lbt{width:100%;border-collapse:collapse;text-align:left;font-size:16px;margin-bottom:14px}
+.lbt th{font-size:13px;opacity:.7;padding:6px 8px;border-bottom:2px solid rgba(42,26,16,.15)}
+.lbt td{padding:8px;border-bottom:1px solid rgba(42,26,16,.1)}
+.lbt td:first-child{width:3.2em;font-weight:900;color:#c4481a}
+.lbt td:last-child,.lbt th:last-child{text-align:right;font-weight:900;white-space:nowrap}
+.lbt td:nth-child(2){overflow-wrap:anywhere}
+.lbt small{display:block;font-size:12px;opacity:.6;font-weight:500}
+#olbMsg{font-size:14px;opacity:.8;margin:0 0 10px;min-height:1.2em}
+.lbscroll{max-height:50vh;overflow-y:auto}
+.box .row a.ghl{display:inline-flex;align-items:center;border-radius:999px;padding:12px 20px;min-height:48px;font-weight:900;font-size:15px;background:#24292f;color:#fff;text-decoration:none}
+.olbtn{border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:var(--salmon);color:#fff;font-weight:900;font-size:16px}
+</style>
+<div id="lbModal" class="ov hide"><div class="box wide" role="dialog" aria-labelledby="lbH"><h2 id="lbH" data-i="onlineTitle">線上排行榜</h2>
+ <div class="tabs" id="lbTabs" role="tablist"></div>
+ <p id="olbMsg"></p>
+ <div class="lbscroll"><table class="lbt"><thead><tr><th data-i="lbRank">名次</th><th data-i="lbName">名字</th><th data-i="lbTime">堅持時間</th></tr></thead><tbody id="olb"></tbody></table></div>
+ <div class="row"><button class="pri" id="olbRefresh" data-i="refresh">重新整理</button><a class="ghl" id="ghLink" target="_blank" rel="noopener">GitHub</a><button id="lbClose" data-i="close">關閉</button></div></div></div>
+<style>
+#tutor{position:fixed;inset:0;z-index:30;background:rgba(14,18,34,.86);cursor:pointer}
+#tutor .mk{position:absolute;border:3px dashed var(--salmon);border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--paper);font-size:15px;background:rgba(255,122,61,.15)}
+#tutor .look{position:absolute;right:4%;top:41%;width:46%;height:22%;border:3px dashed rgba(255,255,255,.5);border-radius:24px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:18px;padding:10px}
+#tutor .tl2{position:absolute;left:22px;bottom:166px;font-weight:900;font-size:18px;background:var(--salmon);color:#fff;padding:4px 12px;border-radius:999px}
+#tutor .card2{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:min(440px,90vw);background:var(--wood);color:var(--ink);border-radius:20px;padding:16px 18px}
+#tutor .card2 h2{margin:0 0 8px;font-size:24px}
+#tutor .card2 ul{margin:0;padding-left:1.1em;font-size:15px}
+#tutor .card2 table{width:100%;border-collapse:collapse;font-size:15px}
+#tutor .card2 td{padding:4px 6px;border-top:1px solid rgba(42,26,16,.12)}
+#tutor .card2 td:first-child{font-weight:900;white-space:nowrap;width:1%}
+#tutor .go{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--salmon);color:#fff;font-weight:900;padding:10px 22px;border-radius:999px;font-size:17px;white-space:nowrap;animation:pls .7s infinite alternate}
+body.touch #tutor .go{bottom:auto;top:65%}
+@media(orientation:landscape) and (max-height:520px){#tutor .card2{left:auto;right:3%;top:4%;transform:none;width:min(380px,48vw)}#tutor .look{top:auto;bottom:40%;height:20%;width:38%;right:auto;left:30%}body.touch #tutor .go{top:auto;bottom:16px}}
+</style>
+<div id="tutor" class="hide" role="dialog" aria-modal="true"></div>
 <div id="adGate" class="ov hide"><div class="box"><h2 id="gateT"></h2><p id="gateD"></p><div class="row"><button class="pri" id="gateGo"></button><button id="gateBack"></button></div><p id="gateMsg" style="font-size:14px;margin:12px 0 0;min-height:1.4em"></p></div></div>
-<div id="pause" class="ov hide"><div class="box"><h2 data-i="paused"></h2><p></p><div class="row"><button class="pri" id="resume"></button><button id="toMenu2"></button></div></div></div>
+<div id="pause" class="ov hide"><div class="box"><h2 data-i="paused"></h2><p></p><div class="row"><button class="pri" id="resume"></button><button id="helpBtn"></button><button id="toMenu2"></button></div></div></div>
 
 <script>
 {
@@ -222,7 +292,7 @@ const $=id=>document.getElementById(id);
 // ================= settings to edit when you deploy =================
 const CONFIG={
  repo:'even1101/sushi-stealth', // GitHub repo whose issues hold the online ranking
- relayUrl:'',        // optional: URL of a relay (e.g. the Cloudflare Worker) that opens issues so players need no GitHub login
+ relayUrl:'https://sushi-relay.even1101u.workers.dev',        // optional: URL of a relay (e.g. the Cloudflare Worker) that opens issues so players need no GitHub login
  adClient:'ca-pub-8400003832443533', // AdSense publisher id (must match the adsbygoogle.js tag in <head>)
  adEvery:10,         // after this many games, show one ad before the next game can start (0 = never)
  adGateStrict:false, // true: if no ad can play (ad blocker, no fill), the player can't continue; false: let them play on
@@ -322,6 +392,16 @@ const XLD={zh:{ldEngine:'下載 3D 引擎',ldScene:'擺設餐桌',ldDishes:'準�
  ja:{ldEngine:'3D エンジンをダウンロード中',ldScene:'テーブルを準備中',ldDishes:'食器とタレを並べています',ldSushi:'寿司を握っています',ldDiners:'お客さんが着席中',ldShader:'画面を準備中',ldReady:'準備完了！',ldFail:'3D エンジンを読み込めませんでした。ページを再読み込みしてください。'},
  ko:{ldEngine:'3D 엔진 다운로드 중',ldScene:'테이블 차리는 중',ldDishes:'식기와 소스 놓는 중',ldSushi:'초밥 만드는 중',ldDiners:'손님 착석 중',ldShader:'화면 준비 중',ldReady:'준비 완료!',ldFail:'3D 엔진을 불러오지 못했습니다. 페이지를 새로고침하세요.'}};
 for(const l in XLD)Object.assign(I18N[l],XLD[l]);
+const XLB={zh:{lbView:'查看排行榜',lbRank:'名次',lbName:'名字',lbTime:'堅持時間',close:'關閉'},
+ en:{lbView:'View ranking',lbRank:'Rank',lbName:'Name',lbTime:'Time survived',close:'Close'},
+ ja:{lbView:'ランキングを見る',lbRank:'順位',lbName:'名前',lbTime:'生存時間',close:'閉じる'},
+ ko:{lbView:'순위 보기',lbRank:'순위',lbName:'이름',lbTime:'버틴 시간',close:'닫기'}};
+for(const l in XLB)Object.assign(I18N[l],XLB[l]);
+const XTU={zh:{tutTitle:'操作方式',tutMove:'移動',tutLook:'在這一區拖曳\n轉動視角',tutKeys:['跳：跳躍（甜蝦可再按一次二段跳）','衝：衝刺，點一下開、再點一下關','技：使用壽司技能','翻：翻滾閃避；被抓住時狂按掙脫','II：暫停'],tutGo:'點一下開始',tutOk:'知道了',help:'操作說明'},
+ en:{tutTitle:'How to control',tutMove:'Move',tutLook:'Drag here\nto look around',tutKeys:['Jump: jump (tap again in the air for the shrimp’s double jump)','Run: sprint, tap once to turn on, again to turn off','Skill: use your sushi’s skill','Flip: roll to dodge; mash it when grabbed','II: pause'],tutGo:'Tap to start',tutOk:'Got it',help:'Controls'},
+ ja:{tutTitle:'操作方法',tutMove:'移動',tutLook:'ここをドラッグで\n視点を回す',tutKeys:['跳：ジャンプ（甘エビは空中でもう一度で二段ジャンプ）','走：ダッシュ。タップでオン、もう一度でオフ','技：寿司のスキル','転：回転して回避。つかまれたら連打','II：ポーズ'],tutGo:'タップでスタート',tutOk:'わかった',help:'操作方法'},
+ ko:{tutTitle:'조작 방법',tutMove:'이동',tutLook:'여기를 드래그해서\n시점 회전',tutKeys:['점프: 점프 (단새우는 공중에서 한 번 더 누르면 2단 점프)','달리기: 한 번 누르면 켜지고 다시 누르면 꺼짐','스킬: 초밥 스킬 사용','구르기: 굴러서 회피, 잡히면 연타','II: 일시정지'],tutGo:'탭해서 시작',tutOk:'알겠어요',help:'조작 방법'}};
+for(const l in XTU)Object.assign(I18N[l],XTU[l]);
 // ---------- loading progress ----------
 let ldNow=0;
 function setLoad(p,key,busy){ldNow=Math.max(ldNow,p);const pct=Math.round(ldNow*100),bar=$('ldBar');bar.firstChild.style.width=Math.max(2,pct)+'%';bar.classList.toggle('busy',!!busy);
@@ -359,15 +439,15 @@ const PRE={
 const DIDS=['easy','normal','hard','boss','custom'];
 const SL=[['npc',1,4,1],['spd',.5,2,.05],['tele',.5,1.6,.05],['pourF',.3,2.5,.1],['spot',1,8,.2],['grip',.5,2,.05],['water',0,6,1],['refill',.3,2.5,.1],['hand',0,100,5]];
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-let lang='zh',cid='salmon',best={},saved=false,diff='normal',pname='',lb={},custom={...PRE.normal},unlocked=[],gamesSinceAd=0;
+let lang='zh',cid='salmon',best={},saved=false,diff='normal',pname='',lb={},custom={...PRE.normal},unlocked=[],gamesSinceAd=0,tutSeen=false;
 const AU={ctx:null,out:null,nb:null,muted:false};
 function cleanCustom(c){const o={...PRE.normal};if(c&&typeof c==='object')for(const[k,mn,mx]of SL){const v=+c[k];if(isFinite(v))o[k]=clamp(v,mn,mx)}return o}
 try{const s=JSON.parse(localStorage.getItem('sushiEscape')||'{}');if(I18N[s.lang]){lang=s.lang;saved=true}if(CH[s.cid])cid=s.cid;if(s.best&&typeof s.best==='object')best=s.best;AU.muted=!!s.muted;
- if(DIDS.includes(s.diff))diff=s.diff;if(typeof s.pname==='string')pname=s.pname.slice(0,16);if(s.lb&&typeof s.lb==='object')lb=s.lb;custom=cleanCustom(s.custom);if(Array.isArray(s.unlocked))unlocked=s.unlocked.filter(x=>CH[x]);gamesSinceAd=Math.max(0,s.gamesSinceAd|0)}catch(e){}
+ if(DIDS.includes(s.diff))diff=s.diff;if(typeof s.pname==='string')pname=s.pname.slice(0,16);if(s.lb&&typeof s.lb==='object')lb=s.lb;custom=cleanCustom(s.custom);if(Array.isArray(s.unlocked))unlocked=s.unlocked.filter(x=>CH[x]);gamesSinceAd=Math.max(0,s.gamesSinceAd|0);tutSeen=!!s.tutSeen}catch(e){}
 const isOpen=id=>FREE.includes(id)||unlocked.includes(id);
 if(!isOpen(cid))cid='salmon';
 if(!saved){const n=(navigator.language||'').toLowerCase();lang=n.startsWith('ja')?'ja':n.startsWith('ko')?'ko':n.startsWith('zh')?'zh':n?'en':'zh'}
-const save=()=>{try{localStorage.setItem('sushiEscape',JSON.stringify({lang,cid,best,muted:AU.muted,diff,pname,lb,custom,unlocked,gamesSinceAd}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('sushiEscape',JSON.stringify({lang,cid,best,muted:AU.muted,diff,pname,lb,custom,unlocked,gamesSinceAd,tutSeen}))}catch(e){}};
 const dp=()=>diff==='custom'?custom:PRE[diff];
 // difficulty score: Easy 20, Normal 50, Hard 80, Boss 100; custom settings interpolate, above 100 is Godlike
 const HARD=p=>{const n=Math.round(p.npc);return .2*(n-1)/3+.2*(p.spd-.5)/1.5+.15*(1.6-p.tele)/1.1+.07*(p.pourF-.3)/2.2+.07*(8-p.spot)/7+.12*(p.grip-.5)/1.5+.08*p.water/6+.04*(p.refill-.3)/2.2+.07*(n>1?p.hand/100:0)};
@@ -465,11 +545,12 @@ function applyLang(){
  document.querySelectorAll('[data-i]').forEach(e=>{const v=L[e.dataset.i];if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('#langs button[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
  $('how').innerHTML=L.how.map(x=>'<li>'+esc(x)+'</li>').join('');
- $('ctl').innerHTML=L.controls.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('');
+ const ctl=isTouch?[L.controls[L.controls.length-1],...L.controls.slice(0,-1)]:L.controls;
+ $('ctl').innerHTML=ctl.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('');
  renderCards();renderDiffBtns();renderSliders();renderOnline();
  $('retry').textContent=L.retry;$('toMenu').textContent=L.menu;$('toMenu2').textContent=L.menu;$('resume').textContent=L.resume;
  $('bJump').textContent=L.jumpB;$('bFlip').textContent=L.flipB;$('bSprint').textContent=L.sprintB;$('bSkill').textContent=L.skillB;
- $('hint').textContent=L.hint;$('pname').placeholder=L.namePh;$('gateT').textContent=L.gateT;$('gateGo').textContent=L.gateGo;$('gateBack').textContent=L.menu;
+ $('hint').textContent=L.hint;$('pname').placeholder=L.namePh;$('gateT').textContent=L.gateT;$('gateGo').textContent=L.gateGo;$('gateBack').textContent=L.menu;$('endLb').textContent=L.lbView;$('helpBtn').textContent=L.help;
  hudStatic();muteLabels();
 }
 function renderDiffBtns(){const L=I18N[lang];$('diffs').innerHTML=DIDS.map(k=>'<button data-d="'+k+'" aria-pressed="'+(k===diff)+'">'+esc(L.diffs[k][0])+'</button>').join('');$('diffDesc').textContent=L.diffs[diff][1];renderScore()}
@@ -509,10 +590,17 @@ async function loadOnline(){olState='loading';renderOnline();
     rows.push({n:String(d.name||'?').slice(0,16),v,t,c:String(d.char||''),w:!!d.escaped,u:String(it.html_url||'')})}catch(e){}}
   rows.sort((a,b)=>b.v-a.v||b.t-a.t);olRows=rows;olState='ok'}catch(e){olState='fail'}
  renderOnline()}
-function renderOnline(){const L=I18N[lang];$('ghLink').href='https://github.com/'+CONFIG.repo+'/issues';
- $('olbMsg').textContent=olState==='loading'?L.lbLoading:olState==='fail'?L.lbFail:olState==='ok'&&!olRows.length?L.lbNone:'';
- $('olb').innerHTML=olState==='ok'?olRows.slice(0,20).map(x=>{const t=tierOf(x.v),u=/^https:\/\/github\.com\//.test(x.u)?x.u:'';
-  return '<li><b>'+esc(x.n)+'</b> · <span class="sc'+(t==='god'?' god':'')+'">'+esc(L.tiers[t])+' '+x.v+'</span> · '+esc((L.chars[x.c]||[x.c])[0])+' · '+esc(L.survived)+' '+x.t.toFixed(1)+'s'+(x.w?' · '+esc(L.escapedTag):'')+(u?' · <a href="'+esc(u)+'" target="_blank" rel="noopener">issue</a>':'')+'</li>'}).join(''):''}
+// ranking modal: one tab per difficulty tier, ranked by time survived
+const TIERS=['easy','normal','hard','boss','god'];let olTab='';
+function renderOnline(){const L=I18N[lang];if(!$('lbTabs'))return;
+ if(!olTab)olTab=tierOf(curScore());
+ $('ghLink').href='https://github.com/'+CONFIG.repo+'/issues';
+ $('lbTabs').innerHTML=TIERS.map(t=>'<button role="tab" data-t="'+t+'" aria-selected="'+(t===olTab)+'">'+esc(L.tiers[t])+'</button>').join('');
+ const rows=olRows.filter(x=>tierOf(x.v)===olTab).sort((a,b)=>b.t-a.t).slice(0,50);
+ $('olbMsg').textContent=olState==='loading'?L.lbLoading:olState==='fail'?L.lbFail:olState==='ok'&&!rows.length?L.lbNone:'';
+ $('olb').innerHTML=olState==='ok'?rows.map((x,i)=>{const u=/^https:\/\/github\.com\//.test(x.u)?x.u:'';
+  return '<tr><td>'+(i+1)+'</td><td>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" style="color:inherit">'+esc(x.n)+'</a>':esc(x.n))+'<small>'+esc((L.chars[x.c]||[x.c])[0])+(x.w?' · '+esc(L.escapedTag):'')+'</small></td><td>'+x.t.toFixed(1)+' s</td></tr>'}).join(''):''}
+function openLb(){ac();SFX.ui();olTab=tierOf(curScore());$('lbModal').classList.remove('hide');renderOnline();if(olState!=='loading')loadOnline()}
 function setupUpload(title,body,payload){const a=$('upload'),L=I18N[lang];a.classList.remove('done');a.textContent=L.upload;delete a.dataset.sent;
  a.href='https://github.com/'+CONFIG.repo+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
  $('upHint').textContent=CONFIG.relayUrl?'':L.uploadHint;
@@ -520,7 +608,10 @@ function setupUpload(title,body,payload){const a=$('upload'),L=I18N[lang];a.clas
   try{const res=await fetch(CONFIG.relayUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,body,data:payload})});if(!res.ok)throw 0;a.textContent=tr('uploadOk');a.classList.add('done')}
   catch(_){delete a.dataset.sent;a.textContent=tr('uploadFail')}}:()=>{a.classList.add('done')}}
 $('olbRefresh').addEventListener('click',()=>{ac();SFX.ui();loadOnline()});
-$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;ac();SFX.ui();if(!isOpen(b.dataset.c)){unlockFlow(b.dataset.c);return}cid=b.dataset.c;save();renderCards();if(window.__setChar)window.__setChar(cid)});
+$('olbOpen').addEventListener('click',openLb);$('endLb').addEventListener('click',openLb);
+$('lbClose').addEventListener('click',()=>{SFX.ui();$('lbModal').classList.add('hide')});
+$('lbTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;SFX.ui();olTab=b.dataset.t;renderOnline()});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;ac();SFX.ui();if(!isOpen(b.dataset.c)){unlockFlow(b.dataset.c);return}cid=b.dataset.c;save();const sx=$('cards').scrollLeft;renderCards();$('cards').scrollLeft=sx;centerCard(true);if(window.__setChar)window.__setChar(cid);hudStatic()});
 $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.l)return;ac();SFX.ui();lang=b.dataset.l;save();applyLang()});
 $('diffs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ac();SFX.ui();diff=b.dataset.d;save();renderDiffBtns();renderSliders();hudStatic();window.__preview&&window.__preview()});
 $('sliders').addEventListener('input',e=>{const i=e.target;if(!i.id||!i.id.startsWith('sl_'))return;const k=i.id.slice(3);
@@ -529,7 +620,11 @@ $('sliders').addEventListener('input',e=>{const i=e.target;if(!i.id||!i.id.start
 $('pname').addEventListener('input',e=>{pname=e.target.value.trim().slice(0,16);save();hudStatic()});
 $('muteM').addEventListener('click',()=>{ac();setMute(!AU.muted);SFX.ui()});
 $('muteH').addEventListener('click',()=>{ac();setMute(!AU.muted);SFX.ui()});
-function hudStatic(){const L=I18N[lang];$('cname').textContent=L.chars[cid][0];$('skName').textContent=L.skill+' · '+L.chars[cid][2].split(/[:：]/)[0];const bk=diff+':'+cid;$('best').textContent=L.best+' '+(best[bk]?(+best[bk]).toFixed(1)+'s':L.none);$('who').textContent=(pname||L.defaultName)+' · '+L.diffs[diff][0]+' · '+curScore()}
+function startSum(){const L=I18N[lang];$('sumName').textContent=L.chars[cid][0];$('sumDiff').textContent=L.diffs[diff][0]+' · '+curScore()+(pname?' · '+pname:'');if(thumbs[cid])$('sumImg').src=thumbs[cid]}
+function centerCard(smooth){const c=document.querySelector('.card[data-c="'+cid+'"]');if(c&&matchMedia('(max-width:700px)').matches){const box=$('cards');box.scrollTo({left:c.offsetLeft-(box.clientWidth-c.clientWidth)/2,behavior:smooth?'smooth':'auto'})}}
+$('cPrev').addEventListener('click',()=>{const b=$('cards');b.scrollBy({left:-b.clientWidth*.8,behavior:'smooth'})});
+$('cNext').addEventListener('click',()=>{const b=$('cards');b.scrollBy({left:b.clientWidth*.8,behavior:'smooth'})});
+function hudStatic(){startSum();const L=I18N[lang];$('cname').textContent=L.chars[cid][0];$('skName').textContent=L.skill+' · '+L.chars[cid][2].split(/[:：]/)[0];const bk=diff+':'+cid;$('best').textContent=L.best+' '+(best[bk]?(+best[bk]).toFixed(1)+'s':L.none);$('who').textContent=(pname||L.defaultName)+' · '+L.diffs[diff][0]+' · '+curScore()}
 
 const hot=window.claude?.hot;
 hot?.snapshot(()=>({lang,cid,diff,pname,custom}));
@@ -541,6 +636,8 @@ function boot(d){
  if(d&&d.custom)custom=cleanCustom(d.custom);
  $('pname').value=pname;
  applyLang();
+ if(matchMedia('(min-width:701px)').matches)document.querySelectorAll('.infoD').forEach(d=>d.open=true);
+ requestAnimationFrame(()=>centerCard(false));
  if(!window.THREE){$('load').textContent='3D engine failed to load — please reload the page.';$('startBtn').disabled=true;loadFail();return}
  $('load').textContent='';
  initAds();loadOnline();
@@ -1024,8 +1121,18 @@ function reset(){
  CUPS.forEach(setLiq);
 }
 window.__preview=()=>{if(G.state==='menu')reset()};
+// first-time controls explainer: touch layout callouts on phones, key list on desktop
+function showTutor(then){const L=I18N[lang],t=$('tutor');let h;
+ if(isTouch){h='<div class="mk" style="left:22px;bottom:26px;width:130px;height:130px">'+esc(L.tutMove)+'</div>'+
+  '<div class="look">'+esc(L.tutLook).replace('\n','<br>')+'</div>'+
+  [['bJump',24,34,78,L.jumpB],['bSprint',116,26,64,L.sprintB],['bSkill',44,126,64,L.skillB],['bFlip',124,106,64,L.flipB]].map(([_,rt,bt,sz,lbl])=>'<div class="mk" style="right:'+rt+'px;bottom:'+bt+'px;width:'+sz+'px;height:'+sz+'px">'+esc(lbl)+'</div>').join('')+
+  '<div class="card2"><h2>'+esc(L.tutTitle)+'</h2><ul>'+L.tutKeys.map(k=>'<li>'+esc(k)+'</li>').join('')+'</ul></div>'}
+ else h='<div class="card2"><h2>'+esc(L.tutTitle)+'</h2><table>'+L.controls.slice(0,-1).map(c=>'<tr><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td></tr>').join('')+'</table></div>';
+ t.innerHTML=h+'<div class="go">'+esc(then?L.tutGo:L.tutOk)+'</div>';t.classList.remove('hide');
+ t.onclick=()=>{t.classList.add('hide');t.onclick=null;tutSeen=true;save();if(then)then()}}
+$('helpBtn').addEventListener('click',()=>{SFX.ui();showTutor(null)});
 // every CONFIG.adEvery games, one interstitial ad must play before the next game
-function requestStart(){ac();SFX.ui();if(CONFIG.adEvery>0&&gamesSinceAd>=CONFIG.adEvery){showGate();return}startGame()}
+function requestStart(){ac();SFX.ui();if(CONFIG.adEvery>0&&gamesSinceAd>=CONFIG.adEvery){showGate();return}if(!tutSeen){['menu','end'].forEach(i=>$(i).classList.add('hide'));showTutor(startGame);return}startGame()}
 function showGate(){['menu','end'].forEach(i=>$(i).classList.add('hide'));$('gateD').textContent=fmt(tr('gateD'),gamesSinceAd);$('gateMsg').textContent='';$('gateGo').disabled=false;$('adGate').classList.remove('hide')}
 function passGate(){gamesSinceAd=0;save();$('adGate').classList.add('hide');startGame()}
 function failGate(){if(CONFIG.adGateStrict){$('gateMsg').textContent=tr('gateNone');$('gateGo').disabled=false}else passGate()}
